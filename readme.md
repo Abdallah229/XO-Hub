@@ -108,16 +108,26 @@ The application features a **main menu** where you can select from the following
 
 ---
 
+### 🏛️ Architecture & Refactoring
+
+This project features a clean, polymorphic architecture that separates abstract game engine logic from distinct game implementations:
+- **`core/`**: Contains the abstract `Board<T>`, `Player<T>`, and `GameManager<T>` templates, alongside shared I/O utilities.
+- **`games/`**: Contains the specific rules, state management, and console rendering logic for each of the 8 game variants.
+
+The design strictly enforces One Definition Rule (ODR) compliance by decoupling template declarations from execution code, and it properly encapsulates game session state to ensure robust sequential gameplays.
+
+---
+
 ### 🛠️ Compilation
 
-Ensure all `.cpp` and `.h` files are in the same directory, then run:
+Navigate to the `Code` directory and run the following to compile the core engine and all 8 games:
 
 ```bash
-g++ *.cpp -o board_games # To compile the project 
+g++ -std=c++17 main.cpp core/*.cpp games/*.cpp -o board_games # To compile the project 
 ```
 
 ```bash
-./board_games run # To execute the compiled code
+./board_games # To execute the compiled code
 ```
 
 ## 🕹️ How to Play
